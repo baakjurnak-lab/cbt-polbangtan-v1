@@ -161,7 +161,7 @@
       margin-bottom: 26px;
     }
 
-    /* ================= LAYOUT DASHBOARD DOSEN ================= */
+    /* ================= LAYOUT DASHBOARD GURU ================= */
     .app-layout {
       display: flex;
       min-height: 100vh;
@@ -555,7 +555,7 @@
       gap: 10px;
     }
 
-    /* ================= HALAMAN UJIAN MAHASISWA (FOCUS MODE TANPA SIDEBAR) ================= */
+    /* ================= HALAMAN UJIAN SISWA (FOCUS MODE TANPA SIDEBAR) ================= */
     .exam-runner-wrapper {
       min-height: 100vh;
       background: #e2e8f0;
@@ -733,7 +733,7 @@
   <div id="toastContainer"></div>
 
   <!-- =====================================================================
-       1. VIEW: HALAMAN LOGIN (DOSEN & MAHASISWA)
+       1. VIEW: HALAMAN LOGIN (GURU & SISWA)
        ===================================================================== -->
   <div id="loginView" class="login-wrapper">
     <div class="login-card">
@@ -743,7 +743,7 @@
 
       <form id="loginForm" onsubmit="handleLoginSubmit(event)">
         <div class="form-group">
-          <label><i class="fa-solid fa-user"></i> Username atau NIS Mahasiswa</label>
+          <label><i class="fa-solid fa-user"></i> Username atau NIS Siswa</label>
           <input type="text" id="loginUsername" class="form-control" placeholder="Masukkan Username atau NIS" required autocomplete="username">
         </div>
         <div class="form-group">
@@ -756,16 +756,16 @@
       </form>
 
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
-        Gunakan akun Dosen untuk mengelola ujian atau NIS/Username Mahasiswa untuk mengikuti ujian.
+        Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
     </div>
   </div>
 
   <!-- =====================================================================
-       2. VIEW: DASHBOARD & PANEL PENGELOLA DOSEN (ADMINISTRATOR)
+       2. VIEW: DASHBOARD & PANEL PENGELOLA GURU (ADMINISTRATOR)
        ===================================================================== -->
   <div id="teacherAppView" class="app-layout hidden">
-    <!-- SIDEBAR DOSEN -->
+    <!-- SIDEBAR GURU -->
     <aside id="teacherSidebar" class="sidebar">
       <div class="sidebar-brand">
         <img id="sidebarLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo">
@@ -786,7 +786,7 @@
 
         <div class="nav-section-label">Data Master</div>
         <button class="nav-btn" data-tab="tabTeachers" onclick="switchTeacherTab('tabTeachers')">
-          <i class="fa-solid fa-chalkboard-user"></i> Data Dosen
+          <i class="fa-solid fa-chalkboard-user"></i> Data Guru
         </button>
         <button class="nav-btn" data-tab="tabSubjects" onclick="switchTeacherTab('tabSubjects')">
           <i class="fa-solid fa-book"></i> Mata Pelajaran
@@ -795,7 +795,7 @@
           <i class="fa-solid fa-door-open"></i> Data Kelas
         </button>
         <button class="nav-btn" data-tab="tabStudents" onclick="switchTeacherTab('tabStudents')">
-          <i class="fa-solid fa-user-graduate"></i> Data Mahasiswa & Impor
+          <i class="fa-solid fa-user-graduate"></i> Data Siswa & Impor
         </button>
 
         <div class="nav-section-label">Manajemen Soal</div>
@@ -834,7 +834,7 @@
       </div>
     </aside>
 
-    <!-- MAIN CONTENT DOSEN -->
+    <!-- MAIN CONTENT GURU -->
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
@@ -853,7 +853,7 @@
 
       <main class="content-container">
 
-        <!-- ==================== TAB 1: DASHBOARD DOSEN ==================== -->
+        <!-- ==================== TAB 1: DASHBOARD GURU ==================== -->
         <section id="tabDashboard" class="teacher-tab">
           <div class="page-header">
             <div class="page-title">
@@ -873,11 +873,11 @@
           <div class="stats-grid">
             <div class="stat-card">
               <div class="stat-icon"><i class="fa-solid fa-user-graduate"></i></div>
-              <div class="stat-info"><h3 id="statStudents">0</h3><p>Total Mahasiswa Terdaftar</p></div>
+              <div class="stat-info"><h3 id="statStudents">0</h3><p>Total Siswa Terdaftar</p></div>
             </div>
             <div class="stat-card">
               <div class="stat-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
-              <div class="stat-info"><h3 id="statTeachers">0</h3><p>Total Dosen Pengelola</p></div>
+              <div class="stat-info"><h3 id="statTeachers">0</h3><p>Total Guru Pengelola</p></div>
             </div>
             <div class="stat-card">
               <div class="stat-icon"><i class="fa-solid fa-folder-open"></i></div>
@@ -983,20 +983,20 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 3: DATA DOSEN ==================== -->
+        <!-- ==================== TAB 3: DATA GURU ==================== -->
         <section id="tabTeachers" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
-              <h1>Manajemen Data Dosen</h1>
-              <p>Kelola akun dosen penyusun soal dan penyelenggara ujian.</p>
+              <h1>Manajemen Data Guru</h1>
+              <p>Kelola akun guru penyusun soal dan penyelenggara ujian.</p>
             </div>
             <button class="btn btn-primary" onclick="openTeacherModal()">
-              <i class="fa-solid fa-user-plus"></i> Tambah Dosen
+              <i class="fa-solid fa-user-plus"></i> Tambah Guru
             </button>
           </div>
           <div class="card">
             <div class="toolbar-filter">
-              <input type="text" id="searchTeacherInput" class="form-control" placeholder="Cari nama atau NIP dosen..." oninput="renderTeachersTable()">
+              <input type="text" id="searchTeacherInput" class="form-control" placeholder="Cari nama atau NIP guru..." oninput="renderTeachersTable()">
             </div>
             <div class="table-responsive">
               <table class="data-table">
@@ -1062,7 +1062,7 @@
                   <tr>
                     <th>Nama Kelas</th>
                     <th>Tingkat Kelas</th>
-                    <th>Jumlah Mahasiswa</th>
+                    <th>Jumlah Siswa</th>
                     <th>Aksi</th>
                   </tr>
                 </thead>
@@ -1072,30 +1072,30 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 6: DATA MAHASISWA & IMPOR EXCEL ==================== -->
+        <!-- ==================== TAB 6: DATA SISWA & IMPOR EXCEL ==================== -->
         <section id="tabStudents" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
-              <h1>Manajemen Data Mahasiswa</h1>
+              <h1>Manajemen Data Siswa</h1>
               <p>Kelola peserta ujian secara manual atau impor massal menggunakan file Excel (.xlsx).</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
               <button class="btn btn-outline" onclick="downloadStudentExcelTemplate()">
-                <i class="fa-solid fa-file-arrow-down"></i> Download Template Excel Mahasiswa
+                <i class="fa-solid fa-file-arrow-down"></i> Download Template Excel Siswa
               </button>
               <label class="btn btn-success" style="cursor:pointer;">
                 <i class="fa-solid fa-file-excel"></i> Impor File Excel (.xlsx)
                 <input type="file" id="excelStudentInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleImportStudentExcel(event)">
               </label>
               <button class="btn btn-primary" onclick="openStudentModal()">
-                <i class="fa-solid fa-user-plus"></i> Tambah Mahasiswa
+                <i class="fa-solid fa-user-plus"></i> Tambah Siswa
               </button>
             </div>
           </div>
 
           <div class="card">
             <div class="toolbar-filter">
-              <input type="text" id="searchStudentInput" class="form-control" placeholder="Cari NIS, NISN, atau Nama Mahasiswa..." oninput="renderStudentsTable()">
+              <input type="text" id="searchStudentInput" class="form-control" placeholder="Cari NIS, NISN, atau Nama Siswa..." oninput="renderStudentsTable()">
               <select id="filterStudentClass" class="form-control" onchange="renderStudentsTable()">
                 <option value="">-- Semua Kelas --</option>
               </select>
@@ -1106,7 +1106,7 @@
                   <tr>
                     <th>NIS</th>
                     <th>NISN</th>
-                    <th>Nama Lengkap Mahasiswa</th>
+                    <th>Nama Lengkap Siswa</th>
                     <th>Kelas</th>
                     <th>Username Login</th>
                     <th>Status Login</th>
@@ -1141,7 +1141,7 @@
                     <th>Tingkat Kelas</th>
                     <th>Topik / Materi</th>
                     <th>Tujuan Pembelajaran</th>
-                    <th>Dosen Penyusun</th>
+                    <th>Guru Penyusun</th>
                     <th>Jumlah Soal</th>
                     <th>Aksi</th>
                   </tr>
@@ -1332,12 +1332,12 @@
         <section id="tabResults" class="teacher-tab hidden">
           <div class="page-header no-print">
             <div class="page-title">
-              <h1>Laporan Hasil Ujian Mahasiswa</h1>
-              <p>Rekapitulasi nilai peserta, statistik ketuntasan kelas, rincian jawaban per mahasiswa, serta ekspor Excel dan Cetak PDF.</p>
+              <h1>Laporan Hasil Ujian Siswa</h1>
+              <p>Rekapitulasi nilai peserta, statistik ketuntasan kelas, rincian jawaban per siswa, serta ekspor Excel dan Cetak PDF.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
               <button class="btn btn-primary" onclick="openAllEssayAnswersModal()">
-                <i class="fa-solid fa-file-pen"></i> Lihat Jawaban Essay Mahasiswa
+                <i class="fa-solid fa-file-pen"></i> Lihat Jawaban Essay Siswa
               </button>
               <button class="btn btn-success" onclick="exportResultsToExcel()">
                 <i class="fa-solid fa-file-excel"></i> Ekspor Hasil ke Excel
@@ -1403,7 +1403,7 @@
                     <tr>
                       <th>Peringkat</th>
                       <th>NIS</th>
-                      <th>Nama Mahasiswa</th>
+                      <th>Nama Siswa</th>
                       <th>Kelas</th>
                       <th>Benar</th>
                       <th>Salah</th>
@@ -1556,7 +1556,7 @@
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th>NIS & Nama Mahasiswa</th>
+                    <th>NIS & Nama Siswa</th>
                     <th>Kelas</th>
                     <th>Ujian</th>
                     <th>Status Ujian</th>
@@ -1597,7 +1597,7 @@
             </div>
 
             <div class="card">
-              <div class="card-title" style="margin-bottom:14px;"><i class="fa-solid fa-clipboard-user" style="color:var(--success);"></i> Cetak Daftar Hadir Mahasiswa</div>
+              <div class="card-title" style="margin-bottom:14px;"><i class="fa-solid fa-clipboard-user" style="color:var(--success);"></i> Cetak Daftar Hadir Siswa</div>
               <div class="form-group">
                 <label>Pilih Jadwal Ujian</label>
                 <select id="printAttExamSelect" class="form-control">
@@ -1632,7 +1632,7 @@
   </div>
 
   <!-- =====================================================================
-       3. VIEW: DASHBOARD MAHASISWA
+       3. VIEW: DASHBOARD SISWA
        ===================================================================== -->
   <div id="studentDashboardView" class="hidden" style="min-height:100vh; background:var(--bg-body);">
     <header class="topbar" style="background:var(--primary-dark); color:#fff; border:none;">
@@ -1692,7 +1692,7 @@
   </div>
 
   <!-- =====================================================================
-       4. VIEW: RUANG PENGERJAAN UJIAN MAHASISWA (FOCUS MODE TANPA SIDEBAR)
+       4. VIEW: RUANG PENGERJAAN UJIAN SISWA (FOCUS MODE TANPA SIDEBAR)
        ===================================================================== -->
   <div id="examRunnerView" class="exam-runner-wrapper hidden">
     <header class="exam-header">
@@ -1873,8 +1873,8 @@
 
     /* ================= KONFIGURASI SUPABASE (WAJIB DIISI) ================= */
     const SUPABASE_CONFIG = {
-      URL: 'https://dzwvicyqypmxblurvdjb.supabase.co',
-      ANON_KEY: 'sb_publishable_MXDCNdxzFRSj_RZWZbiGdQ_k_nOAN7U',
+      URL: 'GANTI_URL_PROJECT',
+      ANON_KEY: 'GANTI_API_PUBLISH_KEY',
       BUCKET: 'cbt-assets'
     };
 
@@ -1935,7 +1935,7 @@
         'PEMBAHASAN: Planet terdekat adalah Merkurius.', '',
         '[SOAL]', 'NO: 5', 'JENIS: ESSAY', 'BOBOT: 10', 'KESULITAN: Sedang',
         'SOAL: Jelaskan perbedaan besaran pokok dan besaran turunan beserta contohnya!',
-        'PEMBAHASAN: Koreksi manual oleh dosen.'
+        'PEMBAHASAN: Koreksi manual oleh guru.'
       ];
       const escXml = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
       const bodyXml = lines.map(l => `<w:p><w:r><w:t xml:space="preserve">${escXml(l)}</w:t></w:r></w:p>`).join('');
@@ -2283,7 +2283,7 @@
 
     function routeByRole() {
       document.getElementById('loginView').classList.add('hidden');
-      if (STATE.session.Role === '__BACKEND_ROLE_DOSEN__') {
+      if (STATE.session.Role === 'GURU') {
         document.getElementById('studentDashboardView').classList.add('hidden');
         document.getElementById('examRunnerView').classList.add('hidden');
         document.getElementById('teacherAppView').classList.remove('hidden');
@@ -2297,7 +2297,7 @@
       }
     }
 
-    /* ================= NAVIGASI SIDEBAR DOSEN ================= */
+    /* ================= NAVIGASI SIDEBAR GURU ================= */
     function switchTeacherTab(tabId) {
       document.querySelectorAll('.teacher-tab').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById(tabId);
@@ -2320,7 +2320,7 @@
       document.getElementById('teacherSidebar').classList.toggle('open');
     }
 
-    /* ================= MUAT DATA DASHBOARD & MASTER DOSEN ================= */
+    /* ================= MUAT DATA DASHBOARD & MASTER GURU ================= */
     async function refreshTeacherData() {
       const res = await callBackend('getTeacherDashboardBundle', [STATE.token], 'Memuat data sistem CBT...');
       if (!res || !res.success) return;
@@ -2353,7 +2353,7 @@
     }
 
     function populateDropdownFilters() {
-      // Filter Kelas di Data Mahasiswa
+      // Filter Kelas di Data Siswa
       const clsFilter = document.getElementById('filterStudentClass');
       const curClsVal = clsFilter.value;
       clsFilter.innerHTML = '<option value="">-- Semua Kelas --</option>' +
@@ -2441,7 +2441,7 @@
       document.getElementById('universalModal').classList.add('hidden');
     }
 
-    /* ================= CRUD 1: DATA DOSEN ================= */
+    /* ================= CRUD 1: DATA GURU ================= */
     function renderTeachersTable() {
       const q = (document.getElementById('searchTeacherInput').value || '').toLowerCase();
       const subjMap = {};
@@ -2455,7 +2455,7 @@
 
       const tbody = document.getElementById('teachersTableBody');
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px;">Belum ada data dosen.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px;">Belum ada data guru.</td></tr>';
         return;
       }
 
@@ -2494,7 +2494,7 @@
             <input type="text" id="mdlTchNip" class="form-control" value="${escapeHtml(t.NIP || '')}">
           </div>
           <div class="form-group">
-            <label>Nama Lengkap Dosen *</label>
+            <label>Nama Lengkap Guru *</label>
             <input type="text" id="mdlTchName" class="form-control" value="${escapeHtml(t.FullName || '')}" required>
           </div>
           <div class="form-group">
@@ -2517,9 +2517,9 @@
       `;
       const footer = `
         <button class="btn btn-outline" onclick="closeUniversalModal()">Batal</button>
-        <button class="btn btn-primary" onclick="submitTeacherModal('${teacherId}')"><i class="fa-solid fa-check"></i> Simpan Dosen</button>
+        <button class="btn btn-primary" onclick="submitTeacherModal('${teacherId}')"><i class="fa-solid fa-check"></i> Simpan Guru</button>
       `;
-      openUniversalModal(teacherId ? 'Edit Data Dosen' : 'Tambah Dosen Baru', body, footer);
+      openUniversalModal(teacherId ? 'Edit Data Guru' : 'Tambah Guru Baru', body, footer);
     }
 
     async function submitTeacherModal(teacherId) {
@@ -2533,7 +2533,7 @@
         Phone: document.getElementById('mdlTchPhone').value.trim(),
         SubjectIDs: checkedSubjs.join(',')
       };
-      const res = await callBackend('saveTeacher', [STATE.token, payload], 'Menyimpan data dosen...');
+      const res = await callBackend('saveTeacher', [STATE.token, payload], 'Menyimpan data guru...');
       if (res.success) {
         showToast(res.message, 'success');
         closeUniversalModal();
@@ -2544,8 +2544,8 @@
     }
 
     async function confirmDeleteTeacher(teacherId, name) {
-      if (!confirm('Hapus data dosen "' + name + '" beserta akun loginnya?')) return;
-      const res = await callBackend('deleteTeacher', [STATE.token, teacherId], 'Menghapus data dosen...');
+      if (!confirm('Hapus data guru "' + name + '" beserta akun loginnya?')) return;
+      const res = await callBackend('deleteTeacher', [STATE.token, teacherId], 'Menghapus data guru...');
       if (res.success) {
         showToast(res.message, 'success');
         refreshTeacherData();
@@ -2631,7 +2631,7 @@
           <tr>
             <td><strong>${escapeHtml(c.ClassName)}</strong></td>
             <td>Tingkat Kelas ${escapeHtml(c.GradeLevel)}</td>
-            <td><span class="badge badge-green">${count} Mahasiswa</span></td>
+            <td><span class="badge badge-green">${count} Siswa</span></td>
             <td>
               <button class="btn btn-outline btn-sm" onclick="openClassModal('${c.ClassID}')"><i class="fa-solid fa-pen"></i></button>
               <button class="btn btn-danger btn-sm" onclick="confirmDeleteClass('${c.ClassID}', '${escapeHtml(c.ClassName)}')"><i class="fa-solid fa-trash"></i></button>
@@ -2687,7 +2687,7 @@
       }
     }
 
-    /* ================= CRUD 4: DATA MAHASISWA & IMPOR EXCEL ================= */
+    /* ================= CRUD 4: DATA SISWA & IMPOR EXCEL ================= */
     function renderStudentsTable() {
       const q = (document.getElementById('searchStudentInput').value || '').toLowerCase();
       const clsFilter = document.getElementById('filterStudentClass').value;
@@ -2701,7 +2701,7 @@
 
       const tbody = document.getElementById('studentsTableBody');
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px;">Tidak ada data mahasiswa yang sesuai filter.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px;">Tidak ada data siswa yang sesuai filter.</td></tr>';
         return;
       }
 
@@ -2714,9 +2714,9 @@
           <td>${escapeHtml(s.Username)}</td>
           <td>${s.IsLoggedIn ? '<span class="badge badge-green">Aktif / Terkunci</span>' : '<span class="badge badge-gray">Offline</span>'}</td>
           <td>
-            <button class="btn btn-warning btn-sm" onclick="handleResetStudentLogin('${s.StudentID}', '${escapeHtml(s.FullName)}')" title="Reset Login Mahasiswa"><i class="fa-solid fa-unlock-keyhole"></i></button>
-            <button class="btn btn-outline btn-sm" onclick="openStudentModal('${s.StudentID}')" title="Edit Mahasiswa"><i class="fa-solid fa-pen"></i></button>
-            <button class="btn btn-danger btn-sm" onclick="confirmDeleteStudent('${s.StudentID}', '${escapeHtml(s.FullName)}')" title="Hapus Mahasiswa"><i class="fa-solid fa-trash"></i></button>
+            <button class="btn btn-warning btn-sm" onclick="handleResetStudentLogin('${s.StudentID}', '${escapeHtml(s.FullName)}')" title="Reset Login Siswa"><i class="fa-solid fa-unlock-keyhole"></i></button>
+            <button class="btn btn-outline btn-sm" onclick="openStudentModal('${s.StudentID}')" title="Edit Siswa"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn btn-danger btn-sm" onclick="confirmDeleteStudent('${s.StudentID}', '${escapeHtml(s.FullName)}')" title="Hapus Siswa"><i class="fa-solid fa-trash"></i></button>
           </td>
         </tr>
       `).join('');
@@ -2731,7 +2731,7 @@
       const body = `
         <div class="form-grid">
           <div class="form-group">
-            <label>NIS (Nomor Induk Mahasiswa) *</label>
+            <label>NIS (Nomor Induk Siswa) *</label>
             <input type="text" id="mdlStdNis" class="form-control" value="${escapeHtml(s.NIS || '')}" required>
           </div>
           <div class="form-group">
@@ -2739,7 +2739,7 @@
             <input type="text" id="mdlStdNisn" class="form-control" value="${escapeHtml(s.NISN || '')}">
           </div>
           <div class="form-group">
-            <label>Nama Lengkap Mahasiswa *</label>
+            <label>Nama Lengkap Siswa *</label>
             <input type="text" id="mdlStdName" class="form-control" value="${escapeHtml(s.FullName || '')}" required>
           </div>
           <div class="form-group">
@@ -2758,9 +2758,9 @@
       `;
       const footer = `
         <button class="btn btn-outline" onclick="closeUniversalModal()">Batal</button>
-        <button class="btn btn-primary" onclick="submitStudentModal('${studentId}')"><i class="fa-solid fa-check"></i> Simpan Mahasiswa</button>
+        <button class="btn btn-primary" onclick="submitStudentModal('${studentId}')"><i class="fa-solid fa-check"></i> Simpan Siswa</button>
       `;
-      openUniversalModal(studentId ? 'Edit Data Mahasiswa' : 'Tambah Mahasiswa Baru', body, footer);
+      openUniversalModal(studentId ? 'Edit Data Siswa' : 'Tambah Siswa Baru', body, footer);
     }
 
     async function submitStudentModal(studentId) {
@@ -2773,7 +2773,7 @@
         Username: document.getElementById('mdlStdUser').value.trim(),
         Password: document.getElementById('mdlStdPass').value.trim()
       };
-      const res = await callBackend('saveStudent', [STATE.token, payload], 'Menyimpan data mahasiswa...');
+      const res = await callBackend('saveStudent', [STATE.token, payload], 'Menyimpan data siswa...');
       if (res.success) {
         showToast(res.message, 'success');
         closeUniversalModal();
@@ -2784,8 +2784,8 @@
     }
 
     async function confirmDeleteStudent(studentId, name) {
-      if (!confirm('Hapus mahasiswa "' + name + '"?')) return;
-      const res = await callBackend('deleteStudent', [STATE.token, studentId], 'Menghapus mahasiswa...');
+      if (!confirm('Hapus siswa "' + name + '"?')) return;
+      const res = await callBackend('deleteStudent', [STATE.token, studentId], 'Menghapus siswa...');
       if (res.success) {
         showToast(res.message, 'success');
         refreshTeacherData();
@@ -2800,8 +2800,8 @@
       ];
       const ws = XLSX.utils.json_to_sheet(sampleData);
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Template_Mahasiswa');
-      XLSX.writeFile(wb, 'Template_Impor_Mahasiswa_CBT_Pro.xlsx');
+      XLSX.utils.book_append_sheet(wb, ws, 'Template_Siswa');
+      XLSX.writeFile(wb, 'Template_Impor_Siswa_CBT_Pro.xlsx');
     }
 
     function handleImportStudentExcel(event) {
@@ -2821,7 +2821,7 @@
             return;
           }
 
-          const res = await callBackend('importStudentsBatch', [STATE.token, jsonRows], 'Mengimpor ' + jsonRows.length + ' baris data mahasiswa...');
+          const res = await callBackend('importStudentsBatch', [STATE.token, jsonRows], 'Mengimpor ' + jsonRows.length + ' baris data siswa...');
           if (res.success) {
             showToast(res.message, 'success');
             refreshTeacherData();
@@ -2891,7 +2891,7 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Dosen Penyusun</label>
+            <label>Guru Penyusun</label>
             <select id="mdlBankTeacher" class="form-control">${tchOpts}</select>
           </div>
         </div>
@@ -2901,7 +2901,7 @@
         </div>
         <div class="form-group">
           <label>Tujuan Pembelajaran (TP)</label>
-          <textarea id="mdlBankObjective" class="form-control" placeholder="Mahasiswa mampu...">${escapeHtml(b.LearningObjective || '')}</textarea>
+          <textarea id="mdlBankObjective" class="form-control" placeholder="Peserta didik mampu...">${escapeHtml(b.LearningObjective || '')}</textarea>
         </div>
       `;
       const footer = `
@@ -3110,18 +3110,18 @@
         </div>
 
         <div id="mdlEssayInfoBox" class="card ${q.QuestionType === 'ESSAY' ? '' : 'hidden'}" style="padding:14px; background:#fefce8; border:1px solid #fde047; color:#854d0e; font-size:13px;">
-          <i class="fa-solid fa-pen-nib"></i> <strong>Mode Soal Essay / Uraian:</strong> Soal ini tidak diperiksa secara otomatis oleh sistem. Mahasiswa akan mengetik jawaban uraian secara bebas, dan seluruh jawaban mahasiswa dapat dibaca maupun diekspor oleh Dosen di menu <strong>Laporan Hasil Ujian</strong>.
+          <i class="fa-solid fa-pen-nib"></i> <strong>Mode Soal Essay / Uraian:</strong> Soal ini tidak diperiksa secara otomatis oleh sistem. Siswa akan mengetik jawaban uraian secara bebas, dan seluruh jawaban siswa dapat dibaca maupun diekspor oleh Guru di menu <strong>Laporan Hasil Ujian</strong>.
         </div>
 
         <div class="card" style="background:#f0f9ff; border:1px solid #bae6fd; padding:14px; margin-bottom:16px;">
           <div style="font-weight:700; font-size:12.5px; color:var(--primary-dark); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
-            <i class="fa-solid fa-eye"></i> Preview Tampilan Mahasiswa (Realtime & MathJax)
+            <i class="fa-solid fa-eye"></i> Preview Tampilan Siswa (Realtime & MathJax)
           </div>
           <div id="mdlQRealtimePreview" style="background:#fff; padding:12px; border-radius:8px; border:1px solid #e0f2fe;"></div>
         </div>
 
         <div class="form-group">
-          <label>Pembahasan Soal (Opsional - Ditampilkan jika diizinkan Dosen)</label>
+          <label>Pembahasan Soal (Opsional - Ditampilkan jika diizinkan Guru)</label>
           <textarea id="mdlQDiscussion" class="form-control" rows="2">${escapeHtml(q.Discussion || '')}</textarea>
         </div>
       `;
@@ -3649,7 +3649,7 @@
           <td>${ex.QuestionCount} Soal</td>
           <td><span class="badge badge-blue">${escapeHtml(ex.Token || 'Tanpa Token')}</span></td>
           <td>${renderExamStatusBadge(ex.Status)}</td>
-          <td><strong>${ex.CompletedCount || 0}</strong> Mahasiswa</td>
+          <td><strong>${ex.CompletedCount || 0}</strong> Siswa</td>
         </tr>
       `).join('');
     }
@@ -3771,7 +3771,7 @@
           <div class="form-group">
             <label>Status Ujian *</label>
             <select id="mdlExStatus" class="form-control">
-              <option value="Draft" ${ex.Status === 'Draft' ? 'selected' : ''}>Draft (Belum Tampil di Mahasiswa)</option>
+              <option value="Draft" ${ex.Status === 'Draft' ? 'selected' : ''}>Draft (Belum Tampil di Siswa)</option>
               <option value="Terjadwal" ${ex.Status === 'Terjadwal' ? 'selected' : ''}>Terjadwal (Aktif Otomatis Sesuai Jam)</option>
               <option value="Aktif" ${ex.Status === 'Aktif' ? 'selected' : ''}>Aktif (Bisa Dikerjakan Sekarang)</option>
               <option value="Selesai" ${ex.Status === 'Selesai' ? 'selected' : ''}>Selesai / Ditutup</option>
@@ -3817,7 +3817,7 @@
             <input type="text" id="mdlExToken" class="form-control" value="${escapeHtml(ex.Token || '')}">
           </div>
           <div class="form-group">
-            <label>Batas Maksimal Percobaan Mahasiswa</label>
+            <label>Batas Maksimal Percobaan Siswa</label>
             <input type="number" id="mdlExAttempts" class="form-control" value="${ex.MaxAttempts || 1}" min="1">
           </div>
           <div class="form-group">
@@ -3839,10 +3839,10 @@
             <input type="checkbox" id="mdlExRandOpt" ${String(ex.RandomizeOptions).toUpperCase() === 'TRUE' ? 'checked' : ''}> Acak Urutan Pilihan Jawaban
           </label>
           <label style="display:flex; align-items:center; gap:6px; font-weight:600;">
-            <input type="checkbox" id="mdlExShowScore" ${String(ex.ShowScore).toUpperCase() === 'TRUE' ? 'checked' : ''}> Publikasikan Nilai ke Mahasiswa
+            <input type="checkbox" id="mdlExShowScore" ${String(ex.ShowScore).toUpperCase() === 'TRUE' ? 'checked' : ''}> Publikasikan Nilai ke Siswa
           </label>
           <label style="display:flex; align-items:center; gap:6px; font-weight:600;">
-            <input type="checkbox" id="mdlExShowDisc" ${String(ex.ShowDiscussion).toUpperCase() === 'TRUE' ? 'checked' : ''}> Izinkan Mahasiswa Melihat Pembahasan
+            <input type="checkbox" id="mdlExShowDisc" ${String(ex.ShowDiscussion).toUpperCase() === 'TRUE' ? 'checked' : ''}> Izinkan Siswa Melihat Pembahasan
           </label>
         </div>
       `;
@@ -4016,7 +4016,7 @@
       document.getElementById('anlRetainedCount').textContent = st.retainedCount;
       document.getElementById('anlRevisedCount').textContent = st.revisedCount;
       document.getElementById('anlDiscardedCount').textContent = st.discardedCount;
-      document.getElementById('anlGroupSize').textContent = st.upperLowerGroupSize + ' Mahasiswa';
+      document.getElementById('anlGroupSize').textContent = st.upperLowerGroupSize + ' Siswa';
 
       // Render Grafik Distribusi Nilai & Kesukaran
       const dist = st.gradeDistribution || {};
@@ -4027,7 +4027,7 @@
           <div style="margin-bottom:10px;">
             <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:600; margin-bottom:3px;">
               <span>Rentang Nilai ${range}</span>
-              <span>${cnt} Mahasiswa (${pct}%)</span>
+              <span>${cnt} Siswa (${pct}%)</span>
             </div>
             <div style="height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
               <div style="width:${pct}%; height:100%; background:var(--primary);"></div>
@@ -4123,7 +4123,7 @@
           <td><strong>${escapeHtml(s.ExamTitle)}</strong></td>
           <td>${escapeHtml(s.SubjectName)}</td>
           <td>${escapeHtml(s.ExamDate)}</td>
-          <td>${s.ParticipantCount} Mahasiswa</td>
+          <td>${s.ParticipantCount} Siswa</td>
           <td><strong>${s.AverageGrade}</strong></td>
           <td><span class="badge badge-green">${s.PassPercentage}%</span></td>
           <td>
@@ -4143,7 +4143,7 @@
       const rows = STATE.currentReportData.participantResults.map((r, i) => ({
         Peringkat: i + 1,
         NIS: r.NIS,
-        Nama_Mahasiswa: r.StudentName,
+        Nama_Siswa: r.StudentName,
         Kelas: r.ClassName,
         Jumlah_Benar: r.CorrectCount,
         Jumlah_Salah: r.WrongCount,
@@ -4222,7 +4222,7 @@
                 <th>No</th>
                 <th>Jenis</th>
                 <th>Pertanyaan</th>
-                <th>Jawaban Mahasiswa</th>
+                <th>Jawaban Siswa</th>
                 <th>Kunci Jawaban</th>
                 <th>Skor</th>
                 <th>Pembahasan</th>
@@ -4237,7 +4237,7 @@
       renderMathJax(document.getElementById('universalModalBody'));
     }
 
-    /* ================= DASHBOARD MAHASISWA & RUANG PENGERJAAN UJIAN ================= */
+    /* ================= DASHBOARD SISWA & RUANG PENGERJAAN UJIAN ================= */
     async function loadStudentDashboard() {
       const res = await callBackend('getStudentDashboardBundle', [STATE.token], 'Memuat jadwal ujian Anda...');
       if (!res || !res.success) return;
@@ -4293,7 +4293,7 @@
         }).join('');
       }
 
-      // Render Tabel Riwayat Mahasiswa
+      // Render Tabel Riwayat Siswa
       const hBody = document.getElementById('studentHistoryTableBody');
       const history = res.history || [];
       if (history.length === 0) {
@@ -4324,7 +4324,7 @@
       }
       const tokenHtml = hasToken ? `
         <div class="form-group" style="margin-top:14px;">
-          <label>Masukkan Token Ujian dari Pengawas / Dosen *</label>
+          <label>Masukkan Token Ujian dari Pengawas / Guru *</label>
           <input type="text" id="mdlStudentExamToken" class="form-control" placeholder="Contoh: AB12CD" style="text-transform:uppercase; font-weight:800; letter-spacing:2px; text-align:center; font-size:16px;">
         </div>
       ` : '';
@@ -4763,7 +4763,7 @@
       }
     }
 
-    /* --- DETEKSI KECURANGAN PINDAH TAB (MAHASISWA) --- */
+    /* --- DETEKSI KECURANGAN PINDAH TAB (SISWA) --- */
     let _cheatCount = 0;
     let _cheatListenerActive = false;
     let _lastCheatTimestamp = 0;
@@ -4859,8 +4859,8 @@
     }
 
     async function handleResetStudentLogin(studentId, studentName) {
-      if (!confirm(`Reset sesi login untuk mahasiswa "${studentName}" agar bisa login kembali di browser/perangkat baru?`)) return;
-      const res = await callBackend('resetStudentLogin', [STATE.token, studentId], 'Mereset sesi login mahasiswa...');
+      if (!confirm(`Reset sesi login untuk siswa "${studentName}" agar bisa login kembali di browser/perangkat baru?`)) return;
+      const res = await callBackend('resetStudentLogin', [STATE.token, studentId], 'Mereset sesi login siswa...');
       if (res.success) {
         showToast(res.message, 'success');
         refreshTeacherData();
@@ -4872,7 +4872,7 @@
       }
     }
 
-    /* --- CETAK KARTU PESERTA & DAFTAR HADIR MAHASISWA --- */
+    /* --- CETAK KARTU PESERTA & DAFTAR HADIR SISWA --- */
     function triggerCustomPrintArea() {
       document.body.classList.add('printing-custom-area');
       window.print();
@@ -4889,7 +4889,7 @@
       const clsId = document.getElementById('printCardClassSelect').value;
       const list = STATE.master.students.filter(s => !clsId || String(s.ClassID) === String(clsId));
       if (list.length === 0) {
-        showToast('Tidak ada data mahasiswa untuk dicetak.', 'warning');
+        showToast('Tidak ada data siswa untuk dicetak.', 'warning');
         return;
       }
 
@@ -4909,7 +4909,7 @@
             <tr><td>NIS / NISN</td><td>: ${escapeHtml(st.NIS)} / ${escapeHtml(st.NISN || '-')}</td></tr>
             <tr><td>Kelas</td><td>: <strong>${escapeHtml(st.ClassName)}</strong></td></tr>
             <tr><td>Username</td><td>: <code style="font-weight:700;">${escapeHtml(st.Username)}</code></td></tr>
-            <tr><td>Password</td><td>: <em>(Sesuai NIS / Akun Mahasiswa)</em></td></tr>
+            <tr><td>Password</td><td>: <em>(Sesuai NIS / Akun Siswa)</em></td></tr>
           </table>
           <div style="margin-top:10px; text-align:right; font-size:10.5px;">
             <div>Kepala Sekolah,</div>
@@ -4930,7 +4930,7 @@
       const ex = STATE.master.exams.find(e => String(e.ExamID) === String(examId));
       const list = STATE.master.students.filter(s => !clsId || String(s.ClassID) === String(clsId));
       if (list.length === 0) {
-        showToast('Tidak ada data mahasiswa pada kelas terpilih.', 'warning');
+        showToast('Tidak ada data siswa pada kelas terpilih.', 'warning');
         return;
       }
 
@@ -4971,7 +4971,7 @@
             <tr style="background:#f1f5f9;">
               <th style="border:1px solid #000; padding:7px; width:40px; text-align:center;">No</th>
               <th style="border:1px solid #000; padding:7px; width:110px;">NIS</th>
-              <th style="border:1px solid #000; padding:7px;">Nama Lengkap Mahasiswa</th>
+              <th style="border:1px solid #000; padding:7px;">Nama Lengkap Siswa</th>
               <th style="border:1px solid #000; padding:7px; width:85px; text-align:center;">Kelas</th>
               <th colspan="2" style="border:1px solid #000; padding:7px; text-align:center;">Tanda Tangan</th>
             </tr>
@@ -5006,7 +5006,7 @@
       const opts = window._editorCurrentOptions || [];
 
       const optsHtml = qType === 'ESSAY'
-        ? `<textarea class="form-control" rows="3" disabled placeholder="Area ketik jawaban essay mahasiswa (tidak diperiksa otomatis)..."></textarea>`
+        ? `<textarea class="form-control" rows="3" disabled placeholder="Area ketik jawaban essay siswa (tidak diperiksa otomatis)..."></textarea>`
         : opts.map(o => {
         const lbl = escapeHtml(o.OptionLabel);
         const txt = formatRichText(o.OptionText);
@@ -5017,14 +5017,14 @@
       }).join('');
 
       previewBox.innerHTML = `
-        <div style="font-size:14.5px; line-height:1.6; margin-bottom:10px; white-space:pre-line;">${formatRichText(qText) || '<em style="color:var(--text-muted);">Ketik teks soal di atas untuk melihat tampilan realtime mahasiswa...</em>'}</div>
+        <div style="font-size:14.5px; line-height:1.6; margin-bottom:10px; white-space:pre-line;">${formatRichText(qText) || '<em style="color:var(--text-muted);">Ketik teks soal di atas untuk melihat tampilan realtime siswa...</em>'}</div>
         ${qImg ? `<img src="${escapeHtml(qImg)}" style="max-height:180px; border-radius:6px; margin-bottom:10px; display:block; border:1px solid var(--border);">` : ''}
         <div>${optsHtml}</div>
       `;
       renderMathJax(previewBox);
     }
 
-    /* --- AUTO-SAVE DEBOUNCE UNTUK JAWABAN ESSAY MAHASISWA --- */
+    /* --- AUTO-SAVE DEBOUNCE UNTUK JAWABAN ESSAY SISWA --- */
     let _essaySaveTimer = null;
     function handleInputEssayAnswer(questionId, textVal) {
       const cur = STATE.examRunner.answers[questionId] || { answer: '', isDoubt: false };
@@ -5046,14 +5046,14 @@
       triggerAutoSaveAnswer(questionId);
     }
 
-    /* --- AKSES SEMUA JAWABAN ESSAY MAHASISWA (DOSEN) & EKSPOR EXCEL --- */
+    /* --- AKSES SEMUA JAWABAN ESSAY SISWA (GURU) & EKSPOR EXCEL --- */
     async function openAllEssayAnswersModal() {
       const examId = document.getElementById('reportExamSelect').value;
       if (!examId) {
         showToast('Pilih jadwal ujian terlebih dahulu pada dropdown di bawah.', 'warning');
         return;
       }
-      const res = await callBackend('getExamEssayAnswers', [STATE.token, examId], 'Memuat seluruh jawaban essay mahasiswa...');
+      const res = await callBackend('getExamEssayAnswers', [STATE.token, examId], 'Memuat seluruh jawaban essay siswa...');
       if (!res || !res.success) {
         showToast((res && res.message) ? res.message : 'Gagal memuat jawaban essay.', 'warning');
         return;
@@ -5062,7 +5062,7 @@
       window._currentEssayExportData = res;
       const rows = res.rows || [];
       if (rows.length === 0) {
-        showToast('Belum ada mahasiswa yang mengumpulkan ujian ini.', 'info');
+        showToast('Belum ada siswa yang mengumpulkan ujian ini.', 'info');
         return;
       }
 
@@ -5094,7 +5094,7 @@
                 <th>Nama & Kelas</th>
                 <th>No Soal</th>
                 <th>Pertanyaan Essay</th>
-                <th>Jawaban Mahasiswa</th>
+                <th>Jawaban Siswa</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
@@ -5102,7 +5102,7 @@
         </div>
       `;
       const footer = `<button class="btn btn-primary" onclick="closeUniversalModal()">Tutup</button>`;
-      openUniversalModal('Rekap Jawaban Essay Mahasiswa — ' + escapeHtml(res.exam.ExamTitle), body, footer, true);
+      openUniversalModal('Rekap Jawaban Essay Siswa — ' + escapeHtml(res.exam.ExamTitle), body, footer, true);
       renderMathJax(document.getElementById('universalModalBody'));
     }
 
@@ -5114,11 +5114,11 @@
       }
       const excelRows = data.rows.map(r => ({
         NIS: r.NIS,
-        Nama_Mahasiswa: r.StudentName,
+        Nama_Siswa: r.StudentName,
         Kelas: r.ClassName,
         No_Soal: r.QuestionNumber,
         Pertanyaan_Essay: r.QuestionText,
-        Jawaban_Mahasiswa: r.StudentAnswer,
+        Jawaban_Siswa: r.StudentAnswer,
         Waktu_Kumpul: r.SubmitTime
       }));
       const ws = XLSX.utils.json_to_sheet(excelRows);
